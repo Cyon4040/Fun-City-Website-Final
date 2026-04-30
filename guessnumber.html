@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fun City - Guess the Number</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/modal.css" />
+    <style>
+      .game-buttons {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        margin-top: 30px;
+      }
+      .back-to-games-btn {
+        display: inline-block;
+        background: transparent;
+        color: #ff00cc;
+        text-decoration: none;
+        padding: 12px 30px;
+        border: 2px solid #ff00cc;
+        border-radius: 30px;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+      .back-to-games-btn:hover {
+        background: #ff00cc;
+        color: #000;
+        transform: translateY(-2px);
+      }
+      .player-info {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #00ffcc;
+        font-weight: bold;
+        font-size: 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-left"><h1>Fun City</h1></div>
+      <div class="header-right">
+        <div class="profile-trigger" onclick="toggleDropdown()">
+          <span>👤</span>
+          <span id="trigger-text">Account</span>
+        </div>
+        <div class="dropdown-content" id="dropdown"></div>
+      </div>
+    </header>
+
+    <div class="container">
+      <nav class="sidebar">
+        <ul>
+          <li><a href="index.html">🏠 Home</a></li>
+          <li><a href="games.html" class="active">🎮 Play Games</a></li>
+          <li><a href="leaderboard.html">🏆 Leaderboard</a></li>
+          <li><a href="instructions.html">📖 How to Play</a></li>
+          <li><a href="about.html">ℹ️ About Us</a></li>
+          <li><a href="privacy.html">🔒 Privacy Policy</a></li>
+        </ul>
+      </nav>
+
+      <main class="content">
+        <div class="page-header">
+          <h2>🔢 Guess the Number</h2>
+          <p>I'm thinking of a number between 1 and 100. Can you find it?</p>
+        </div>
+
+        <div class="guess-container">
+          <div class="player-info">
+            Player: <span id="player-display-name">You</span>
+          </div>
+
+          <input
+            type="number"
+            id="guessInput"
+            class="guess-input"
+            min="1"
+            max="100"
+            placeholder="??"
+            oninput="handleInput()"
+          />
+
+          <button class="action-btn" onclick="makeGuess()">Check Guess</button>
+
+          <div
+            id="feedback"
+            style="
+              font-size: 24px;
+              font-weight: bold;
+              min-height: 40px;
+              margin-bottom: 20px;
+            "
+          ></div>
+
+          <div style="font-size: 18px; color: #aaa; margin-bottom: 10px">
+            Attempts:
+            <b id="attempts" style="color: #ff00cc; font-size: 22px">0</b>
+          </div>
+
+          <div class="game-buttons">
+            <button class="play-btn" onclick="resetGuess()">
+              Start New Game
+            </button>
+            <a
+              href="games.html"
+              class="back-to-games-btn"
+              onclick="playBackSound()"
+              >⬅ Back to Games</a
+            >
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/sounds.js"></script>
+    <script src="js/modal.js"></script>
+    <script>
+      let secretNumber = Math.floor(Math.random() * 100) + 1;
+      let attempts = 0;
+
+      // Set player name based on login status
+      function setPlayerName() {
+        const currentUser = localStorage.getItem("currentUser");
+        const playerDisplayName = document.getElementById(
+          "player-display-name",
+        );
+
+        if (currentUser) {
+          playerDisplayName.textContent = currentUser;
+        } else {
+          playerDisplayName.textContent = "You";
+        }
+      }
+
+      function playBackSound() {
+        SoundSystem.init();
+        SoundSystem.click();
+      }
+
+      function handleInput() {
+        SoundSystem.init();
+        SoundSystem.numberInput();
+      }
+
+      function makeGuess() {
+        SoundSystem.init();
+        SoundSystem.click();
+
+        const currentUser = localStorage.getItem("currentUser");
+        const playerName = currentUser || "Player";
+
+        const input = document.getElementById("guessInput");
+        const guess = parseInt(input.value);
+        const feedback = document.getElementById("feedback");
+
+        if (isNaN(guess) || guess < 1 || guess > 100) {
+          // Use Custom Modal for validation error
+          CustomModal.showAlert(
+            'Please enter a valid number between <span class="highlight">1</span> and <span class="highlight">100</span>.',
+            "warning",
+          );
+          return;
+        }
+
+        attempts++;
+        document.getElementById("attempts").textContent = attempts;
+
+        if (guess === secretNumber) {
+          const finalScore = Math.max(10, 100 - attempts * 5);
+          feedback.innerHTML = `🎉 Correct, ${playerName}!<br><span style="font-size:18px;">Score: ${finalScore}</span>`;
+          feedback.style.color = "#00ffcc";
+          saveScore("guess", finalScore);
+          input.disabled = true;
+
+          // Use Custom Modal for Game Over with replay option
+          CustomModal.showGameOver(
+            "🔢 Guess the Number",
+            finalScore,
+            attempts,
+            undefined,
+            function (replay) {
+              if (replay) {
+                resetGuess();
+              }
+            },
+          );
+        } else if (guess < secretNumber) {
+          feedback.textContent = "Too Low! ↑";
+          feedback.style.color = "#ff00cc";
+          SoundSystem.error();
+        } else {
+          feedback.textContent = "Too High! ↓";
+          feedback.style.color = "#ff00cc";
+          SoundSystem.error();
+        }
+
+        input.value = "";
+        input.focus();
+      }
+
+      function resetGuess() {
+        SoundSystem.init();
+        SoundSystem.reset();
+
+        secretNumber = Math.floor(Math.random() * 100) + 1;
+        attempts = 0;
+        document.getElementById("attempts").textContent = "0";
+        const feedback = document.getElementById("feedback");
+        feedback.textContent = "";
+        const input = document.getElementById("guessInput");
+        input.disabled = false;
+        input.value = "";
+        input.focus();
+
+        setPlayerName(); // Refresh name on reset
+      }
+
+      // Initialize player name on page load
+      setPlayerName();
+    </script>
+  </body>
+</html>

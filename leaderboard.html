@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fun City - Leaderboard</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/modal.css" />
+    <style>
+      /* Highlight current user row */
+      .current-user-row {
+        background: rgba(0, 255, 204, 0.15) !important;
+        border-left: 4px solid #00ffcc;
+      }
+
+      .current-user-row td {
+        color: #fff !important;
+        font-weight: 600;
+      }
+
+      .current-user-row td:first-child {
+        position: relative;
+      }
+
+      .current-user-row td:first-child::before {
+        content: "⭐";
+        position: absolute;
+        left: 5px;
+        font-size: 14px;
+      }
+
+      .current-user-badge {
+        display: inline-block;
+        background: #00ffcc;
+        color: #000;
+        padding: 2px 10px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: bold;
+        margin-left: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .no-players {
+        text-align: center;
+        padding: 60px;
+        color: #aaa;
+        font-size: 18px;
+      }
+
+      .no-players .icon {
+        font-size: 60px;
+        display: block;
+        margin-bottom: 20px;
+      }
+
+      .no-players p {
+        margin-bottom: 20px;
+      }
+
+      .no-players .login-link {
+        color: #00ffcc;
+        text-decoration: none;
+        font-weight: bold;
+      }
+
+      .no-players .login-link:hover {
+        text-decoration: underline;
+      }
+
+      .leaderboard-info {
+        text-align: center;
+        margin-bottom: 30px;
+        padding: 15px;
+        background: rgba(0, 255, 204, 0.05);
+        border-radius: 10px;
+        border: 1px solid rgba(0, 255, 204, 0.2);
+      }
+
+      .leaderboard-info .highlight-note {
+        color: #00ffcc;
+        font-size: 14px;
+      }
+
+      .leaderboard-info .highlight-note span {
+        background: rgba(0, 255, 204, 0.15);
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin: 0 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-left"><h1>Fun City</h1></div>
+      <div class="header-right">
+        <div class="profile-trigger" onclick="toggleDropdown()">
+          <span>👤</span>
+          <span id="trigger-text">Account</span>
+        </div>
+        <div class="dropdown-content" id="dropdown"></div>
+      </div>
+    </header>
+
+    <div class="container">
+      <nav class="sidebar">
+        <ul>
+          <li><a href="index.html">🏠 Home</a></li>
+          <li><a href="games.html">🎮 Play Games</a></li>
+          <li><a href="leaderboard.html" class="active">🏆 Leaderboard</a></li>
+          <li><a href="instructions.html">📖 How to Play</a></li>
+          <li><a href="about.html">ℹ️ About Us</a></li>
+          <li><a href="privacy.html">🔒 Privacy Policy</a></li>
+        </ul>
+      </nav>
+
+      <main class="content">
+        <div class="page-header">
+          <h2>🏆 Top Players Leaderboard</h2>
+          <p>
+            Compete with others and secure your spot at the top based on your
+            total scores!
+          </p>
+        </div>
+
+        <!-- Leaderboard Info -->
+        <div
+          class="leaderboard-info"
+          id="leaderboard-info"
+          style="display: none"
+        >
+          <p class="highlight-note">
+            ⭐ Your rank is <span>highlighted</span> in the leaderboard below
+          </p>
+        </div>
+
+        <div id="leaderboard-content" class="table-container"></div>
+      </main>
+    </div>
+
+    <footer><p>All Rights Reserved © 2026 Fun City</p></footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/sounds.js"></script>
+    <script src="js/modal.js"></script>
+    <script>
+      function showLeaderboard() {
+        let users = JSON.parse(localStorage.getItem("users")) || [];
+        const currentUser = localStorage.getItem("currentUser");
+        const leaderboardContent = document.getElementById(
+          "leaderboard-content",
+        );
+        const leaderboardInfo = document.getElementById("leaderboard-info");
+
+        if (users.length === 0) {
+          leaderboardContent.innerHTML = `
+            <div class="no-players">
+              <span class="icon">🏆</span>
+              <p><strong>No players yet!</strong></p>
+              <p>Be the first to play and claim the top spot on the leaderboard.</p>
+              <a href="games.html" class="play-btn" style="display: inline-block; margin-top: 15px;">🎮 Start Playing</a>
+            </div>
+          `;
+          leaderboardInfo.style.display = "none";
+          return;
+        }
+
+        // Show info if user is logged in
+        if (currentUser) {
+          leaderboardInfo.style.display = "block";
+        } else {
+          leaderboardInfo.style.display = "none";
+        }
+
+        // Calculate Total Score for Sorting
+        users.forEach((u) => {
+          u.total =
+            (u.scores.rps || 0) +
+            (u.scores.memory || 0) +
+            (u.scores.guess || 0);
+        });
+
+        // Sort by Highest Total Score
+        users.sort((a, b) => b.total - a.total);
+
+        let html = `
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Player</th>
+              <th>Best RPS</th>
+              <th>Best Memory</th>
+              <th>Best Guess</th>
+              <th>Total Score</th>
+            </tr>
+          </thead>
+          <tbody>
+      `;
+
+        users.forEach((u, index) => {
+          let rankIcon =
+            index === 0
+              ? "🥇"
+              : index === 1
+                ? "🥈"
+                : index === 2
+                  ? "🥉"
+                  : `${index + 1}`;
+          let isCurrentUser = currentUser && u.username === currentUser;
+          let rowClass = isCurrentUser ? "current-user-row" : "";
+          let userBadge = isCurrentUser
+            ? '<span class="current-user-badge">You</span>'
+            : "";
+
+          html += `
+          <tr class="${rowClass}">
+            <td>${rankIcon}</td>
+            <td><strong>${u.username}</strong>${userBadge}</td>
+            <td>${u.scores.rps || 0}</td>
+            <td>${u.scores.memory || 0}</td>
+            <td>${u.scores.guess || 0}</td>
+            <td style="color:#00ffcc; font-weight:bold;">${u.total}</td>
+          </tr>
+        `;
+        });
+
+        html += "</tbody></table>";
+        leaderboardContent.innerHTML = html;
+
+        // If current user is not in top, add them at bottom if they exist
+        if (
+          currentUser &&
+          !users.some((u, i) => u.username === currentUser && i < users.length)
+        ) {
+          // User is already included in the sorted list
+        }
+      }
+
+      // Call function on page load
+      document.addEventListener("DOMContentLoaded", showLeaderboard);
+    </script>
+  </body>
+</html>

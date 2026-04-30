@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fun City - How to Play</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/modal.css">
+</head>
+    <style>
+        /* Instructions Page Styles */
+        .game-tutorial {
+            background: #16213e;
+            border-radius: 25px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border: 1px solid #333;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .game-tutorial:hover {
+            border-color: #00ffcc;
+            box-shadow: 0 10px 40px rgba(0, 255, 204, 0.1);
+        }
+        
+        .game-tutorial.rps-tutorial {
+            border-left: 5px solid #ff00cc;
+        }
+        
+        .game-tutorial.memory-tutorial {
+            border-left: 5px solid #ffaa00;
+        }
+        
+        .game-tutorial.guess-tutorial {
+            border-left: 5px solid #00ffcc;
+        }
+        
+        .tutorial-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .tutorial-icon {
+            width: 90px;
+            height: 90px;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            flex-shrink: 0;
+        }
+        
+        .icon-rps { background: rgba(255, 0, 204, 0.15); border: 2px solid rgba(255, 0, 204, 0.3); }
+        .icon-memory { background: rgba(255, 170, 0, 0.15); border: 2px solid rgba(255, 170, 0, 0.3); }
+        .icon-guess { background: rgba(0, 255, 204, 0.15); border: 2px solid rgba(0, 255, 204, 0.3); }
+        
+        .tutorial-title h3 {
+            font-size: 28px;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+        
+        .tutorial-title .difficulty {
+            display: inline-block;
+            padding: 4px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .diff-easy { background: rgba(0, 255, 204, 0.15); color: #00ffcc; }
+        .diff-medium { background: rgba(255, 170, 0, 0.15); color: #ffaa00; }
+        .diff-hard { background: rgba(255, 0, 204, 0.15); color: #ff00cc; }
+        
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .step-card {
+            background: rgba(15, 15, 30, 0.8);
+            padding: 25px 20px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid #333;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .step-card:hover {
+            transform: translateY(-5px);
+            border-color: #00ffcc;
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: #00ffcc;
+            color: #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 18px;
+            margin: 0 auto 15px;
+        }
+        
+        .step-card h4 {
+            color: #fff;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .step-card p {
+            color: #aaa;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        
+        .step-icon {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+        
+        /* Rules Grid */
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .rule-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: rgba(15, 15, 30, 0.6);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #333;
+        }
+        
+        .rule-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        
+        .rule-text h5 {
+            color: #fff;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        
+        .rule-text p {
+            color: #aaa;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+        
+        /* Tips Section */
+        .tips-container {
+            background: linear-gradient(135deg, rgba(0, 255, 204, 0.05), rgba(255, 0, 204, 0.05));
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(0, 255, 204, 0.2);
+            margin-bottom: 30px;
+        }
+        
+        .tips-container h4 {
+            color: #ffaa00;
+            font-size: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .tip-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .tip-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #aaa;
+            font-size: 14px;
+            padding: 10px;
+            background: rgba(15, 15, 30, 0.5);
+            border-radius: 10px;
+        }
+        
+        .tip-item .tip-bulb {
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        
+        /* Video Tutorial Placeholder */
+        .video-placeholder {
+            background: #0f0f1e;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            border: 2px dashed #333;
+            margin-bottom: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .video-placeholder:hover {
+            border-color: #00ffcc;
+            background: rgba(0, 255, 204, 0.03);
+        }
+        
+        .video-placeholder .play-icon {
+            font-size: 60px;
+            color: #00ffcc;
+            margin-bottom: 15px;
+        }
+        
+        .video-placeholder p {
+            color: #aaa;
+            font-size: 14px;
+        }
+        
+        /* Scoring Info */
+        .scoring-box {
+            background: #16213e;
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(0, 255, 204, 0.3);
+            text-align: center;
+        }
+        
+        .scoring-box h4 {
+            color: #00ffcc;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        .score-formula {
+            background: #0f0f1e;
+            padding: 15px;
+            border-radius: 10px;
+            display: inline-block;
+            color: #fff;
+            font-family: monospace;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        
+        /* Responsive */
+        @media screen and (max-width: 768px) {
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .rules-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tip-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .game-tutorial {
+                padding: 25px;
+            }
+            
+            .tutorial-icon {
+                width: 70px;
+                height: 70px;
+                font-size: 35px;
+            }
+            
+            .tutorial-title h3 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-left"><h1>Fun City</h1></div>
+        <div class="header-right">
+            <div class="profile-trigger" onclick="toggleDropdown()">
+                <span>👤</span> <span id="trigger-text">Account</span>
+            </div>
+            <div class="dropdown-content" id="dropdown"></div>
+        </div>
+    </header>
+
+    <div class="container">
+        <nav class="sidebar">
+            <ul>
+                <li><a href="index.html">🏠 Home</a></li>
+                <li><a href="games.html">🎮 Play Games</a></li>
+                <li><a href="leaderboard.html">🏆 Leaderboard</a></li>
+                <li><a href="instructions.html" class="active">📖 How to Play</a></li>
+                <li><a href="about.html">ℹ️ About Us</a></li>
+                <li><a href="privacy.html">🔒 Privacy Policy</a></li>
+            </ul>
+        </nav>
+
+        <main class="content">
+            <div class="page-header">
+                <h2 class="neon-text">How to Play</h2>
+                <p style="font-size: 1.2rem; color: #aaa;">Master all three games with our comprehensive guide</p>
+            </div>
+
+            <!-- Rock Paper Scissors Tutorial -->
+            <div class="game-tutorial rps-tutorial">
+                <div class="tutorial-header">
+                    <div class="tutorial-icon icon-rps">🪨</div>
+                    <div class="tutorial-title">
+                        <h3>Rock Paper Scissors</h3>
+                        <span class="difficulty diff-easy">Easy</span>
+                    </div>
+                </div>
+                
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <div class="step-icon">👆</div>
+                        <h4>Choose Your Move</h4>
+                        <p>Click on Rock 🪨, Paper 📄, or Scissors ✂️ to make your selection</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <div class="step-icon">🤖</div>
+                        <h4>CPU Reveals</h4>
+                        <p>The computer randomly selects its move at the same time</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <div class="step-icon">🏆</div>
+                        <h4>See the Result</h4>
+                        <p>Win, lose, or tie — your score updates automatically!</p>
+                    </div>
+                </div>
+                
+                <div class="rules-grid">
+                    <div class="rule-item">
+                        <span class="rule-icon">🪨</span>
+                        <div class="rule-text">
+                            <h5>Rock crushes Scissors</h5>
+                            <p>Rock wins against Scissors</p>
+                        </div>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-icon">📄</span>
+                        <div class="rule-text">
+                            <h5>Paper covers Rock</h5>
+                            <p>Paper wins against Rock</p>
+                        </div>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-icon">✂️</span>
+                        <div class="rule-text">
+                            <h5>Scissors cut Paper</h5>
+                            <p>Scissors wins against Paper</p>
+                        </div>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-icon">🤝</span>
+                        <div class="rule-text">
+                            <h5>Same choice = Tie</h5>
+                            <p>No points awarded for ties</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tips-container">
+                    <h4>💡 Pro Tips</h4>
+                    <div class="tip-list">
+                        <div class="tip-item"><span class="tip-bulb">🎯</span> Watch for patterns in CPU choices</div>
+                        <div class="tip-item"><span class="tip-bulb">🔄</span> Don't repeat the same move too often</div>
+                        <div class="tip-item"><span class="tip-bulb">📊</span> Track your win streak for bonus satisfaction</div>
+                        <div class="tip-item"><span class="tip-bulb">🎮</span> Login to save your highest scores</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Memory Match Tutorial -->
+            <div class="game-tutorial memory-tutorial">
+                <div class="tutorial-header">
+                    <div class="tutorial-icon icon-memory">🧠</div>
+                    <div class="tutorial-title">
+                        <h3>Memory Match</h3>
+                        <span class="difficulty diff-medium">Medium</span>
+                    </div>
+                </div>
+                
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <div class="step-icon">👆</div>
+                        <h4>Flip a Card</h4>
+                        <p>Click any card to reveal the hidden emoji underneath</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <div class="step-icon">🔍</div>
+                        <h4>Find the Match</h4>
+                        <p>Click another card to find its matching pair</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <div class="step-icon">✅</div>
+                        <h4>Match All Pairs</h4>
+                        <p>Continue until all 8 pairs are found. Fewer moves = higher score!</p>
+                    </div>
+                </div>
+                
+                <div class="rules-grid">
+                    <div class="rule-item">
+                        <span class="rule-icon">🃏</span>
+                        <div class="rule-text">
+                            <h5>16 Cards Total</h5>
+                            <p>8 pairs of matching emojis to find</p>
+                        </div>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-icon">⏱️</span>
+                        <div class="rule-text">
+                            <h5>Timed Game</h5>
+                            <p>Timer starts on first card flip</p>
+                        </div>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-icon">🎯</span>
+                        <div class="rule-text">
+                            <h5>Scoring System</h5>
+                            <p>Score = 200 - (moves × 2) - time in seconds</p>
+                        </div>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-icon">👀</span>
+                        <div class="rule-text">
+                            <h5>Memory Test</h5>
+                            <p>Remember card positions when they flip back</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tips-container">
+                    <h4>💡 Pro Tips</h4>
+                    <div class="tip-list">
+                        <div class="tip-item"><span class="tip-bulb">🗺️</span> Create a mental map of card positions</div>
+                        <div class="tip-item"><span class="tip-bulb">⚡</span> Flip quickly but memorize carefully</div>
+                        <div class="tip-item"><span class="tip-bulb">🎯</span> Focus on unmatched cards first</div>
+                        <div class="tip-item"><span class="tip-bulb">🏆</span> Aim for under 20 moves for a top score</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Guess the Number Tutorial -->
+            <div class="game-tutorial guess-tutorial">
+                <div class="tutorial-header">
+                    <div class="tutorial-icon icon-guess">🔢</div>
+                    <div class="tutorial-title">
+                        <h3>Guess the Number</h3>
+                        <span class="difficulty diff-hard">Challenging</span>
+                    </div>
+                </div>
+                
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <div class="step-icon">🤔</div>
+                        <h4>Think of a Number</h4>
+                        <p>The computer has chosen a secret number between 1 and 100</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <div class="step-icon">📝</div>
+                        <h4>Enter Your Guess</h4>
+                        <p>Type your guess and click "Check Guess" to get feedback</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <div class="step-icon">🎯</div>
+                        <h4>Use the Hints</h4>
+                        <p>"Too High" or "Too Low" helps you narrow down the answer</p>
+                    </div>
+                </div>
+                
+                <div class="rules-grid">
+                    <div class="rule-item">
+                        <span class="rule-icon">🎯</span>
+                        <div class="rule-text">
+                            <h5>Range: 1 to 100</h5>
+                            <p>Secret number is always within this range</p>
+                        </div>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-icon">📊</span>
+                        <div class="rule-text">
+                            <h5>Scoring Formula</h5>
+                            <p>Score = max(10, 100 - attempts × 5)</p>
+                        </div>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-icon">🔄</span>
+                        <div class="rule-text">
+                            <h5>Unlimited Guesses</h5>
+                            <p>Keep guessing until you find it — no penalty for trying</p>
+                        </div>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-icon">🎮</span>
+                        <div class="rule-text">
+                            <h5>New Game Anytime</h5>
+                            <p>Click "Start New Game" for a fresh random number</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tips-container">
+                    <h4>💡 Pro Tips</h4>
+                    <div class="tip-list">
+                        <div class="tip-item"><span class="tip-bulb">🎯</span> Use binary search: start at 50, then 25 or 75</div>
+                        <div class="tip-item"><span class="tip-bulb">📐</span> Eliminate half the range with each guess</div>
+                        <div class="tip-item"><span class="tip-bulb">🧮</span> Track your range mentally for faster solving</div>
+                        <div class="tip-item"><span class="tip-bulb">🏆</span> Can you find it in under 7 guesses?</div>
+                    </div>
+                </div>
+                
+                <div class="scoring-box">
+                    <h4>📊 Scoring Example</h4>
+                    <div class="score-formula">Score = max(10, 100 - (attempts × 5))</div>
+                    <p style="color: #aaa; font-size: 14px; margin-top: 10px;">
+                        Example: Finding in 5 guesses = 100 - 25 = <span style="color: #00ffcc; font-weight: bold;">75 points</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- General Tips -->
+            <div class="info-card" style="border-left-color: #ffaa00; margin-top: 40px;">
+                <h3>🎮 General Gaming Tips</h3>
+                <p>✅ <strong style="color: #00ffcc;">Create an account</strong> to save your scores and appear on the leaderboard</p>
+                <p>✅ <strong style="color: #00ffcc;">Play regularly</strong> to improve your skills and climb the rankings</p>
+                <p>✅ <strong style="color: #00ffcc;">Challenge friends</strong> by comparing scores on the leaderboard</p>
+                <p>✅ <strong style="color: #00ffcc;">All games work on mobile</strong> — play anywhere, anytime!</p>
+            </div>
+        </main>
+    </div>
+
+    <footer><p>All Rights Reserved © 2026 Fun City</p></footer>
+    <script src="js/script.js"></script>
+    <script src="js/sounds.js"></script>
+    <script src="js/modal.js"></script>
+</body>
+</html>

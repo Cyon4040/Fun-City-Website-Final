@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fun City - Welcome</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/modal.css" />
+    <style>
+      /* Hero Section */
+      .home-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+        background: radial-gradient(circle at center, #1a1a2e 0%, #0f0f1e 100%);
+        min-height: calc(100vh - 75px);
+      }
+
+      .hero-section {
+        text-align: center;
+        max-width: 900px;
+        width: 100%;
+        margin-bottom: 40px;
+      }
+
+      .hero-badge {
+        display: inline-block;
+        background: rgba(255, 0, 204, 0.15);
+        color: #ff00cc;
+        padding: 8px 20px;
+        border-radius: 25px;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 25px;
+        border: 1px solid rgba(255, 0, 204, 0.3);
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 rgba(255, 0, 204, 0.4);
+        }
+        50% {
+          box-shadow: 0 0 0 15px rgba(255, 0, 204, 0);
+        }
+      }
+
+      .neon-text {
+        font-size: 4rem;
+        color: #fff;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        margin-bottom: 20px;
+        text-shadow:
+          0 0 10px #00ffcc,
+          0 0 20px #00ffcc,
+          0 0 40px #00ffcc,
+          0 0 80px #00ffcc;
+        line-height: 1.2;
+      }
+
+      .hero-subtitle {
+        font-size: 1.2rem;
+        color: #cbd5e0;
+        margin-bottom: 40px;
+        line-height: 1.8;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      /* Stats Bar */
+      .stats-bar {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+        margin-bottom: 50px;
+      }
+
+      .stat-item {
+        text-align: center;
+        background: rgba(22, 33, 62, 0.8);
+        padding: 20px 30px;
+        border-radius: 15px;
+        border: 1px solid rgba(0, 255, 204, 0.2);
+        min-width: 120px;
+        transition: all 0.3s ease;
+      }
+
+      .stat-item:hover {
+        transform: translateY(-5px);
+        border-color: #00ffcc;
+        box-shadow: 0 10px 25px rgba(0, 255, 204, 0.15);
+      }
+
+      .stat-number {
+        font-size: 36px;
+        font-weight: 900;
+        color: #00ffcc;
+        display: block;
+        margin-bottom: 5px;
+      }
+
+      .stat-label {
+        font-size: 14px;
+        color: #aaa;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      /* Game Preview Cards */
+      .game-showcase {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+        margin-bottom: 50px;
+        width: 100%;
+        max-width: 1000px;
+      }
+
+      .showcase-card {
+        background: #16213e;
+        border-radius: 20px;
+        padding: 30px 20px;
+        text-align: center;
+        border: 2px solid #333;
+        transition: all 0.4s ease;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .showcase-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(0, 255, 204, 0.05),
+          transparent
+        );
+        transition: left 0.5s ease;
+      }
+
+      .showcase-card:hover::before {
+        left: 100%;
+      }
+
+      .showcase-card:hover {
+        transform: translateY(-15px);
+        border-color: #00ffcc;
+        box-shadow: 0 20px 40px rgba(0, 255, 204, 0.2);
+      }
+
+      .showcase-card.rps:hover {
+        border-color: #ff00cc;
+        box-shadow: 0 20px 40px rgba(255, 0, 204, 0.2);
+      }
+
+      .showcase-card.memory:hover {
+        border-color: #ffaa00;
+        box-shadow: 0 20px 40px rgba(255, 170, 0, 0.2);
+      }
+
+      .game-icon-wrapper {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 40px;
+        position: relative;
+      }
+
+      .game-icon-wrapper.rps-icon {
+        background: rgba(255, 0, 204, 0.15);
+        border: 2px solid rgba(255, 0, 204, 0.3);
+      }
+
+      .game-icon-wrapper.memory-icon {
+        background: rgba(255, 170, 0, 0.15);
+        border: 2px solid rgba(255, 170, 0, 0.3);
+      }
+
+      .game-icon-wrapper.guess-icon {
+        background: rgba(0, 255, 204, 0.15);
+        border: 2px solid rgba(0, 255, 204, 0.3);
+      }
+
+      .showcase-card h3 {
+        font-size: 22px;
+        color: #fff;
+        margin-bottom: 10px;
+      }
+
+      .showcase-card .game-desc {
+        color: #aaa;
+        font-size: 14px;
+        margin-bottom: 20px;
+        line-height: 1.6;
+      }
+
+      .showcase-card .game-tag {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 15px;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin: 3px;
+      }
+
+      .tag-fun {
+        background: rgba(0, 255, 204, 0.1);
+        color: #00ffcc;
+      }
+      .tag-challenge {
+        background: rgba(255, 0, 204, 0.1);
+        color: #ff00cc;
+      }
+      .tag-brain {
+        background: rgba(255, 170, 0, 0.1);
+        color: #ffaa00;
+      }
+
+      .play-now-btn {
+        display: inline-block;
+        padding: 10px 25px;
+        border-radius: 25px;
+        font-weight: bold;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+      }
+
+      .play-now-btn.rps-btn {
+        background: transparent;
+        color: #ff00cc;
+        border: 2px solid #ff00cc;
+      }
+
+      .play-now-btn.rps-btn:hover {
+        background: #ff00cc;
+        color: #000;
+      }
+
+      .play-now-btn.memory-btn {
+        background: transparent;
+        color: #ffaa00;
+        border: 2px solid #ffaa00;
+      }
+
+      .play-now-btn.memory-btn:hover {
+        background: #ffaa00;
+        color: #000;
+      }
+
+      .play-now-btn.guess-btn {
+        background: transparent;
+        color: #00ffcc;
+        border: 2px solid #00ffcc;
+      }
+
+      .play-now-btn.guess-btn:hover {
+        background: #00ffcc;
+        color: #000;
+      }
+
+      /* Feature Highlights */
+      .features-section {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        max-width: 800px;
+        width: 100%;
+        margin-bottom: 50px;
+      }
+
+      .feature-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        background: rgba(22, 33, 62, 0.6);
+        padding: 20px;
+        border-radius: 15px;
+        border: 1px solid #333;
+        transition: all 0.3s ease;
+      }
+
+      .feature-item:hover {
+        border-color: #00ffcc;
+        transform: translateX(5px);
+      }
+
+      .feature-icon {
+        font-size: 30px;
+        min-width: 50px;
+        text-align: center;
+      }
+
+      .feature-text h4 {
+        color: #fff;
+        font-size: 16px;
+        margin-bottom: 5px;
+      }
+
+      .feature-text p {
+        color: #aaa;
+        font-size: 13px;
+      }
+
+      /* CTA Section */
+      .cta-section {
+        text-align: center;
+        background: rgba(22, 33, 62, 0.8);
+        padding: 50px 40px;
+        border-radius: 25px;
+        border: 1px solid rgba(0, 255, 204, 0.3);
+        max-width: 700px;
+        width: 100%;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cta-section::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(
+          circle,
+          rgba(0, 255, 204, 0.05) 0%,
+          transparent 70%
+        );
+        animation: rotate 20s linear infinite;
+      }
+
+      @keyframes rotate {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .cta-section h2 {
+        font-size: 32px;
+        color: #fff;
+        margin-bottom: 15px;
+        position: relative;
+      }
+
+      .cta-section p {
+        color: #aaa;
+        margin-bottom: 30px;
+        font-size: 16px;
+        position: relative;
+      }
+
+      .cta-buttons {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+        position: relative;
+      }
+
+      .cta-primary {
+        background: linear-gradient(45deg, #00ffcc, #00b3ff);
+        color: #000;
+        padding: 18px 40px;
+        font-size: 18px;
+        font-weight: 900;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        text-transform: uppercase;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        box-shadow: 0 0 20px rgba(0, 255, 204, 0.3);
+      }
+
+      .cta-primary:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 40px rgba(0, 255, 204, 0.6);
+      }
+
+      .cta-secondary {
+        background: transparent;
+        color: #fff;
+        padding: 18px 40px;
+        font-size: 18px;
+        font-weight: 700;
+        border: 2px solid #fff;
+        border-radius: 50px;
+        cursor: pointer;
+        text-transform: uppercase;
+        transition: all 0.3s ease;
+        text-decoration: none;
+      }
+
+      .cta-secondary:hover {
+        background: #fff;
+        color: #000;
+      }
+
+      /* Floating Animation */
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      .floating {
+        animation: float 3s ease-in-out infinite;
+      }
+
+      /* Responsive */
+      @media screen and (max-width: 768px) {
+        .neon-text {
+          font-size: 2.5rem;
+          letter-spacing: 1px;
+        }
+
+        .hero-subtitle {
+          font-size: 1rem;
+        }
+
+        .game-showcase {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+
+        .features-section {
+          grid-template-columns: 1fr;
+        }
+
+        .stats-bar {
+          gap: 15px;
+        }
+
+        .stat-item {
+          padding: 15px 20px;
+          min-width: 100px;
+        }
+
+        .stat-number {
+          font-size: 28px;
+        }
+
+        .cta-section {
+          padding: 30px 20px;
+        }
+
+        .cta-section h2 {
+          font-size: 24px;
+        }
+
+        .cta-primary,
+        .cta-secondary {
+          padding: 14px 30px;
+          font-size: 16px;
+          width: 100%;
+        }
+      }
+
+      @media screen and (max-width: 480px) {
+        .neon-text {
+          font-size: 1.8rem;
+        }
+
+        .stats-bar {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .stat-item {
+          width: 100%;
+          max-width: 250px;
+        }
+
+        .showcase-card {
+          padding: 20px 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-left"><h1>Fun City</h1></div>
+      <div class="header-right">
+        <div class="profile-trigger" onclick="toggleDropdown()">
+          <span>👤</span> <span id="trigger-text">Account</span>
+        </div>
+        <div class="dropdown-content" id="dropdown"></div>
+      </div>
+    </header>
+
+    <div class="container">
+      <nav class="sidebar">
+        <ul>
+          <li><a href="index.html" class="active">🏠 Home</a></li>
+          <li><a href="games.html">🎮 Play Games</a></li>
+          <li><a href="leaderboard.html">🏆 Leaderboard</a></li>
+          <li><a href="instructions.html">📖 How to Play</a></li>
+          <li><a href="about.html">ℹ️ About Us</a></li>
+          <li><a href="privacy.html">🔒 Privacy Policy</a></li>
+        </ul>
+      </nav>
+
+      <main class="content home-content">
+        <!-- Hero Section -->
+        <div class="hero-section">
+          <div class="hero-badge">🎮 New & Improved</div>
+          <h2 class="neon-text floating">Welcome to Fun City!</h2>
+          <p class="hero-subtitle">
+            Your ultimate destination for
+            <span style="color: #00ffcc; font-weight: bold"
+              >free online gaming</span
+            >! Challenge your brain, test your reflexes, and compete with
+            players worldwide. No downloads, no sign-up required — just pure
+            fun!
+          </p>
+        </div>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+          <div class="stat-item">
+            <span class="stat-number" id="total-players">0</span>
+            <span class="stat-label">Players</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">3</span>
+            <span class="stat-label">Games</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" id="total-scores">0</span>
+            <span class="stat-label">Scores Saved</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">24/7</span>
+            <span class="stat-label">Available</span>
+          </div>
+        </div>
+
+        <!-- Game Showcase -->
+        <div class="game-showcase">
+          <!-- RPS Card -->
+          <div
+            class="showcase-card rps"
+            onclick="window.location.href = 'rps.html'"
+          >
+            <div class="game-icon-wrapper rps-icon">🪨</div>
+            <h3>Rock Paper Scissors</h3>
+            <p class="game-desc">
+              Test your luck and strategy against the AI in this classic hand
+              game!
+            </p>
+            <span class="game-tag tag-fun">Fun</span>
+            <span class="game-tag tag-challenge">Quick Play</span>
+            <br />
+            <a href="rps.html" class="play-now-btn rps-btn">Play Now 🎯</a>
+          </div>
+
+          <!-- Memory Card -->
+          <div
+            class="showcase-card memory"
+            onclick="window.location.href = 'memory.html'"
+          >
+            <div class="game-icon-wrapper memory-icon">🧠</div>
+            <h3>Memory Match</h3>
+            <p class="game-desc">
+              Train your brain by matching pairs of emojis in record time!
+            </p>
+            <span class="game-tag tag-brain">Brain Teaser</span>
+            <span class="game-tag tag-fun">Puzzle</span>
+            <br />
+            <a href="memory.html" class="play-now-btn memory-btn"
+              >Play Now 💡</a
+            >
+          </div>
+
+          <!-- Guess Number Card -->
+          <div
+            class="showcase-card guess"
+            onclick="window.location.href = 'guessnumber.html'"
+          >
+            <div class="game-icon-wrapper guess-icon">🔢</div>
+            <h3>Guess the Number</h3>
+            <p class="game-desc">
+              Use logic to find the secret number with the fewest attempts!
+            </p>
+            <span class="game-tag tag-brain">Logic</span>
+            <span class="game-tag tag-challenge">Challenge</span>
+            <br />
+            <a href="guessnumber.html" class="play-now-btn guess-btn"
+              >Play Now 🔥</a
+            >
+          </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="features-section">
+          <div class="feature-item">
+            <div class="feature-icon">💾</div>
+            <div class="feature-text">
+              <h4>Save Your Progress</h4>
+              <p>Create an account to save scores and track your history</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🏆</div>
+            <div class="feature-text">
+              <h4>Global Leaderboard</h4>
+              <p>Compete with players and climb the rankings</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">📱</div>
+            <div class="feature-text">
+              <h4>Mobile Friendly</h4>
+              <p>Play on any device — phone, tablet, or desktop</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🔊</div>
+            <div class="feature-text">
+              <h4>Sound Effects</h4>
+              <p>Immersive audio feedback for every action</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section">
+          <h2>Ready to Play? 🚀</h2>
+          <p>
+            Join
+            <span id="player-count" style="color: #00ffcc; font-weight: bold"
+              >our community</span
+            >
+            of gamers and start your journey today!
+          </p>
+          <div class="cta-buttons">
+            <a href="games.html" class="cta-primary">🎮 Play All Games</a>
+            <a href="login.html" class="cta-secondary" id="cta-login"
+              >🔑 Login / Register</a
+            >
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <footer><p>All Rights Reserved © 2026 Fun City</p></footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/sounds.js"></script>
+    <script src="js/modal.js"></script>
+    <script>
+      // Update stats on page load
+      function updateHomeStats() {
+        // Count total players
+        let users = JSON.parse(localStorage.getItem("users")) || [];
+        const totalPlayers = users.length;
+
+        // Count total scores
+        let totalScores = 0;
+        users.forEach((user) => {
+          totalScores +=
+            (user.scores.rps || 0) +
+            (user.scores.memory || 0) +
+            (user.scores.guess || 0);
+        });
+
+        // Update DOM
+        const playersElement = document.getElementById("total-players");
+        const scoresElement = document.getElementById("total-scores");
+        const playerCountElement = document.getElementById("player-count");
+
+        if (playersElement) {
+          animateNumber(playersElement, totalPlayers);
+        }
+        if (scoresElement) {
+          animateNumber(scoresElement, totalScores);
+        }
+        if (playerCountElement) {
+          playerCountElement.textContent =
+            totalPlayers > 0 ? totalPlayers + " players" : "our community";
+        }
+
+        // Update CTA button based on login status
+        const currentUser = localStorage.getItem("currentUser");
+        const ctaLogin = document.getElementById("cta-login");
+        if (ctaLogin && currentUser) {
+          ctaLogin.textContent = "👤 Go to Profile";
+          ctaLogin.href = "profile.html";
+        }
+      }
+
+      // Animate number counting up
+      function animateNumber(element, target) {
+        const duration = 1000;
+        const start = 0;
+        const startTime = performance.now();
+
+        function update(currentTime) {
+          const elapsed = currentTime - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const current = Math.floor(progress * target);
+          element.textContent = current;
+
+          if (progress < 1) {
+            requestAnimationFrame(update);
+          } else {
+            element.textContent = target;
+          }
+        }
+
+        requestAnimationFrame(update);
+      }
+
+      // Add click sound to showcase cards
+      document.querySelectorAll(".showcase-card").forEach((card) => {
+        card.addEventListener("click", function (e) {
+          // Don't play if clicking the actual link button
+          if (!e.target.closest("a")) {
+            if (typeof SoundSystem !== "undefined") {
+              SoundSystem.init();
+              SoundSystem.click();
+            }
+          }
+        });
+      });
+
+      // Initialize
+      document.addEventListener("DOMContentLoaded", updateHomeStats);
+    </script>
+  </body>
+</html>
